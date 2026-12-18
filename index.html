@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8065c9"><title>JANUVA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#fbf8ff;color:#33294a}
+header{background:linear-gradient(135deg,#8065c9,#b69ce8);color:white;padding:26px 20px 30px;border-radius:0 0 28px 28px}
+h1{margin:0;font-size:30px}header p{margin:6px 0 0}.wrap{padding:18px;max-width:650px;margin:auto}
+h2{font-size:19px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:white;border:1px solid #eee5ff;border-radius:18px;padding:17px;box-shadow:0 4px 14px #39245a0d}
+.card b{display:block;margin-top:8px}.emoji{font-size:27px}button{border:0;border-radius:14px;background:#8065c9;color:white;padding:12px 16px;font-weight:700}
+.small{color:#776d87;font-size:13px}#lesson{margin-top:14px;display:none}.pill{display:inline-block;background:#f1eaff;padding:6px 10px;border-radius:20px;font-size:12px}
+</style></head><body>
+<header><div class="pill">Learn • Play • Grow</div><h1>JANUVA 🐰</h1><p>The Magical Learning App</p></header>
+<main class="wrap"><h2>नमस्ते, Little Explorer! ✨</h2><p class="small">अपनी पसंद का विषय चुनो और सीखना शुरू करो।</p>
+<div class="grid">
+<div class="card"><span class="emoji">🔤</span><b>English</b><p class="small">Letters & words</p><button onclick="show('A for Apple')">Start</button></div>
+<div class="card"><span class="emoji">अ</span><b>Hindi</b><p class="small">वर्ण और शब्द</p><button onclick="show('अ से अनार')">Start</button></div>
+<div class="card"><span class="emoji">🔢</span><b>Maths</b><p class="small">Numbers & shapes</p><button onclick="show('1, 2, 3 — चलो गिनें!')">Start</button></div>
+<div class="card"><span class="emoji">🌿</span><b>EVS</b><p class="small">Our world</p><button onclick="show('पेड़ हमें छाया और हवा देते हैं।')">Start</button></div>
+<div class="card"><span class="emoji">🌟</span><b>GK</b><p class="small">Fun facts</p><button onclick="show('सूरज हमें रोशनी देता है।')">Start</button></div>
+<div class="card"><span class="emoji">📖</span><b>Stories & Games</b><p class="small">Play and explore</p><button onclick="show('एक नन्हा खरगोश जंगल में रहता था।')">Start</button></div>
+</div>
+<section id="lesson" class="card"><h2>आज का छोटा पाठ</h2><p id="content"></p><button onclick="speak()">🔊 सुनो</button> <button onclick="done()">⭐ पूरा हुआ</button><p id="status" class="small"></p></section>
+<h2>अभिभावक सूचना</h2><p class="small">यह शुरुआती डेमो है। इसमें अभी कोई अकाउंट, ऑनलाइन चैट, विज्ञापन या भुगतान सुविधा नहीं है।</p>
+<p class="small">प्रगति इस डिवाइस के ब्राउज़र/ऐप स्टोरेज में रखी जाती है।</p>
+</main><script>
+let current='';function show(t){current=t;document.getElementById('content').textContent=t;document.getElementById('lesson').style.display='block';document.getElementById('status').textContent=''}
+function speak(){if(!('speechSynthesis'in window)){document.getElementById('status').textContent='इस डिवाइस पर आवाज़ उपलब्ध नहीं है।';return}let u=new SpeechSynthesisUtterance(current);u.lang='hi-IN';speechSynthesis.speak(u)}
+function done(){let n=+(localStorage.getItem('stars')||0)+1;localStorage.setItem('stars',n);document.getElementById('status').textContent='शाबाश! कुल सितारे: '+n+' ⭐'}
+</script></body></html>
