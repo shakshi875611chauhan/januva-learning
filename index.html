@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#8065c9"><title>JANUVA</title>
+<meta name="theme-color" content="#8065c9">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>JANUVA</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#fbf8ff;color:#33294a}
 header{background:linear-gradient(135deg,#8065c9,#b69ce8);color:white;padding:26px 20px 30px;border-radius:0 0 28px 28px}
@@ -27,4 +29,12 @@ h2{font-size:19px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12p
 let current='';function show(t){current=t;document.getElementById('content').textContent=t;document.getElementById('lesson').style.display='block';document.getElementById('status').textContent=''}
 function speak(){if(!('speechSynthesis'in window)){document.getElementById('status').textContent='इस डिवाइस पर आवाज़ उपलब्ध नहीं है।';return}let u=new SpeechSynthesisUtterance(current);u.lang='hi-IN';speechSynthesis.speak(u)}
 function done(){let n=+(localStorage.getItem('stars')||0)+1;localStorage.setItem('stars',n);document.getElementById('status').textContent='शाबाश! कुल सितारे: '+n+' ⭐'}
-</script></body></html>
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+</script>
+</body></html>
