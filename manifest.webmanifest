@@ -1,0 +1,10 @@
+{
+  "name": "JANUVA - The Magical Learning App",
+  "short_name": "JANUVA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8F0FF",
+  "theme_color": "#B69AE8",
+  "description": "Learn Play Grow with JANUVA",
+  "icons": []
+}
