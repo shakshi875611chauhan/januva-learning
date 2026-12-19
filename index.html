@@ -1,40 +1,89 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#8065c9">
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#B69AE8">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>JANUVA</title>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>JANUVA – The Magical Learning App</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#fbf8ff;color:#33294a}
-header{background:linear-gradient(135deg,#8065c9,#b69ce8);color:white;padding:26px 20px 30px;border-radius:0 0 28px 28px}
-h1{margin:0;font-size:30px}header p{margin:6px 0 0}.wrap{padding:18px;max-width:650px;margin:auto}
-h2{font-size:19px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:white;border:1px solid #eee5ff;border-radius:18px;padding:17px;box-shadow:0 4px 14px #39245a0d}
-.card b{display:block;margin-top:8px}.emoji{font-size:27px}button{border:0;border-radius:14px;background:#8065c9;color:white;padding:12px 16px;font-weight:700}
-.small{color:#776d87;font-size:13px}#lesson{margin-top:14px;display:none}.pill{display:inline-block;background:#f1eaff;padding:6px 10px;border-radius:20px;font-size:12px}
-</style></head><body>
-<header><div class="pill">Learn • Play • Grow</div><h1>JANUVA 🐰</h1><p>The Magical Learning App</p></header>
-<main class="wrap"><h2>नमस्ते, Little Explorer! ✨</h2><p class="small">अपनी पसंद का विषय चुनो और सीखना शुरू करो।</p>
-<div class="grid">
-<div class="card"><span class="emoji">🔤</span><b>English</b><p class="small">Letters & words</p><button onclick="show('A for Apple')">Start</button></div>
-<div class="card"><span class="emoji">अ</span><b>Hindi</b><p class="small">वर्ण और शब्द</p><button onclick="show('अ से अनार')">Start</button></div>
-<div class="card"><span class="emoji">🔢</span><b>Maths</b><p class="small">Numbers & shapes</p><button onclick="show('1, 2, 3 — चलो गिनें!')">Start</button></div>
-<div class="card"><span class="emoji">🌿</span><b>EVS</b><p class="small">Our world</p><button onclick="show('पेड़ हमें छाया और हवा देते हैं।')">Start</button></div>
-<div class="card"><span class="emoji">🌟</span><b>GK</b><p class="small">Fun facts</p><button onclick="show('सूरज हमें रोशनी देता है।')">Start</button></div>
-<div class="card"><span class="emoji">📖</span><b>Stories & Games</b><p class="small">Play and explore</p><button onclick="show('एक नन्हा खरगोश जंगल में रहता था।')">Start</button></div>
-</div>
-<section id="lesson" class="card"><h2>आज का छोटा पाठ</h2><p id="content"></p><button onclick="speak()">🔊 सुनो</button> <button onclick="done()">⭐ पूरा हुआ</button><p id="status" class="small"></p></section>
-<h2>अभिभावक सूचना</h2><p class="small">यह शुरुआती डेमो है। इसमें अभी कोई अकाउंट, ऑनलाइन चैट, विज्ञापन या भुगतान सुविधा नहीं है।</p>
-<p class="small">प्रगति इस डिवाइस के ब्राउज़र/ऐप स्टोरेज में रखी जाती है।</p>
-</main><script>
-let current='';function show(t){current=t;document.getElementById('content').textContent=t;document.getElementById('lesson').style.display='block';document.getElementById('status').textContent=''}
-function speak(){if(!('speechSynthesis'in window)){document.getElementById('status').textContent='इस डिवाइस पर आवाज़ उपलब्ध नहीं है।';return}let u=new SpeechSynthesisUtterance(current);u.lang='hi-IN';speechSynthesis.speak(u)}
-function done(){let n=+(localStorage.getItem('stars')||0)+1;localStorage.setItem('stars',n);document.getElementById('status').textContent='शाबाश! कुल सितारे: '+n+' ⭐'}
-</script>
+:root{--purple:#8065c9;--lav:#eee7ff;--pink:#ffe6f0;--mint:#ddf7ec;--yellow:#fff2c9;--ink:#33284d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fbf7ff,#fff7fa);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:var(--ink)}
+header{padding:18px 16px 14px;background:linear-gradient(120deg,#bba7ef,#f4c9dc);border-radius:0 0 28px 28px}
+.top{display:flex;align-items:center;gap:12px}.mascot{width:58px;height:58px;border-radius:20px;background:#fff;display:grid;place-items:center;font-size:34px;box-shadow:0 5px 15px #755a9a22}
+h1{font-size:25px;margin:0}header p{margin:3px 0 0;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px}.welcome{background:white;border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 5px 18px #6e55951a}
+h2{font-size:19px;margin:0 0 10px}.sub{font-size:13px;color:#766b89;margin:0 0 12px}
+.classrow{display:flex;gap:8px;flex-wrap:wrap}.classbtn,.btn{border:0;border-radius:14px;padding:10px 14px;font-weight:700;background:var(--lav);color:var(--ink);cursor:pointer}.classbtn.active,.btn.primary{background:var(--purple);color:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.subject{border:0;text-align:left;padding:16px;border-radius:20px;min-height:112px;cursor:pointer;color:var(--ink);box-shadow:0 4px 14px #6e559514}
+.subject b{display:block;font-size:17px;margin-top:8px}.subject small{display:block;margin-top:4px;color:#6f6680}
+.subject .emoji{font-size:29px}.s0{background:var(--pink)}.s1{background:var(--lav)}.s2{background:var(--yellow)}.s3{background:var(--mint)}.s4{background:#e3f1ff}.s5{background:#ffe9d9}
+.panel{background:#fff;border-radius:22px;padding:17px;margin-top:14px;box-shadow:0 5px 18px #6e55951a}
+.item{padding:13px;border-radius:15px;background:#f8f5ff;margin:9px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item button{flex-shrink:0}.lesson{line-height:1.7;background:#fff8e8;padding:16px;border-radius:17px;margin:12px 0}
+.option{display:block;width:100%;text-align:left;margin:8px 0;background:#f1edff;border:2px solid transparent;border-radius:13px;padding:12px;color:var(--ink);font-size:15px}
+.option:focus{border-color:var(--purple)}.muted{color:#776d87;font-size:13px}.stars{font-weight:800;color:#9a6a00}
+footer{text-align:center;padding:22px;color:#847995;font-size:12px}
+button:active{transform:scale(.98)}button:focus-visible{outline:3px solid #8b72d7;outline-offset:2px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="mascot">🐰</div><div><h1>JANUVA</h1><p>The Magical Learning App · Learn • Play • Grow</p></div></div></header>
+<main>
+<section class="welcome">
+<h2>नमस्ते, Little Explorer! 🌈</h2>
+<p class="sub">आज कुछ नया सीखें, खेलें और सितारे कमाएँ।</p>
+<div class="classrow" id="classes"></div>
+<p class="muted" id="classHint">अपनी कक्षा चुनें।</p>
+</section>
+<section><h2>अपना विषय चुनें</h2><p class="sub">किसी विषय पर टैप करके उसके lessons खोलें।</p><div class="grid" id="subjects"></div></section>
+<section class="panel" id="content"><h2>आज का छोटा Lesson ✨</h2><p>शुरू करने के लिए ऊपर से कोई विषय चुनें।</p></section>
+<section class="panel"><h2>मेरी Progress ⭐</h2><p class="stars" id="progress">0 सितारे मिले</p><p class="muted">पूरे किए गए lessons इसी डिवाइस में सेव होंगे।</p><button class="btn" onclick="showProgress()">Progress देखें</button></section>
+</main>
+<footer>JANUVA · Learn • Play • Grow 🌷</footer>
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js");
-  });
-}
+const subjects=[
+ {name:"English",emoji:"🔤",color:"s0",chapters:[
+  {title:"A for Apple",text:"A से Apple यानी सेब। Apple एक फल है। A की आवाज़ सुनें और शब्द दोहराएँ।",q:"A for क्या है?",opts:["Apple","Ball","Cat"],ans:0},
+  {title:"B for Ball",text:"B से Ball यानी गेंद। Ball से हम खेलते हैं।",q:"B for क्या है?",opts:["Dog","Ball","Fish"],ans:1},
+  {title:"Colours",text:"Red यानी लाल, Blue यानी नीला और Yellow यानी पीला।",q:"आसमान का रंग आमतौर पर क्या दिखता है?",opts:["Blue","Green","Pink"],ans:0}]},
+ {name:"हिंदी",emoji:"अ",color:"s1",chapters:[
+  {title:"स्वर",text:"हिंदी में स्वर हैं: अ, आ, इ, ई, उ, ऊ, ऋ, ए, ऐ, ओ, औ, अं, अः।",q:"इनमें से स्वर कौन-सा है?",opts:["क","अ","म"],ans:1},
+  {title:"अ से अनार",text:"अ से अनार। अनार एक फल है।",q:"अ से क्या है?",opts:["अनार","कमल","घर"],ans:0},
+  {title:"गिनती",text:"एक, दो, तीन, चार, पाँच।",q:"दो के बाद क्या आता है?",opts:["एक","तीन","पाँच"],ans:1}]},
+ {name:"Maths",emoji:"🔢",color:"s2",chapters:[
+  {title:"Counting 1–5",text:"चलो गिनें: 1, 2, 3, 4, 5।",q:"3 के बाद कौन-सी संख्या आती है?",opts:["2","4","5"],ans:1},
+  {title:"Simple Addition",text:"1 + 1 = 2। दो चीज़ें मिलकर दो होती हैं।",q:"2 + 1 = ?",opts:["2","3","4"],ans:1},
+  {title:"Shapes",text:"Circle यानी गोला, Square यानी वर्ग, Triangle यानी त्रिभुज।",q:"किस आकार के तीन कोने होते हैं?",opts:["Circle","Square","Triangle"],ans:2}]},
+ {name:"EVS",emoji:"🌱",color:"s3",chapters:[
+  {title:"My Body",text:"हमारी आँखें देखने, कान सुनने और नाक सूँघने में मदद करती है।",q:"हम किससे सुनते हैं?",opts:["कान","आँख","हाथ"],ans:0},
+  {title:"Plants",text:"पौधों को बढ़ने के लिए पानी, हवा और धूप चाहिए।",q:"पौधों को बढ़ने के लिए क्या चाहिए?",opts:["पानी","प्लास्टिक","खिलौने"],ans:0},
+  {title:"Animals",text:"गाय एक पालतू जानवर है। शेर जंगल में रहता है।",q:"गाय किस प्रकार का जानवर है?",opts:["पालतू","जंगली","समुद्री"],ans:0}]},
+ {name:"GK",emoji:"🌍",color:"s4",chapters:[
+  {title:"Our Country",text:"हमारे देश का नाम भारत है। भारत की राजधानी नई दिल्ली है।",q:"भारत की राजधानी क्या है?",opts:["मुंबई","नई दिल्ली","जयपुर"],ans:1},
+  {title:"Days",text:"एक सप्ताह में सात दिन होते हैं।",q:"एक सप्ताह में कितने दिन होते हैं?",opts:["5","6","7"],ans:2},
+  {title:"Nature",text:"सूरज हमें रोशनी और गर्मी देता है।",q:"हमें रोशनी कौन देता है?",opts:["सूरज","पत्थर","किताब"],ans:0}]},
+ {name:"Stories & Games",emoji:"📚",color:"s5",chapters:[
+  {title:"ईमानदार खरगोश",text:"एक छोटा खरगोश हमेशा सच बोलता था। उसके दोस्त उस पर भरोसा करते थे। सीख: हमेशा सच बोलना चाहिए।",q:"कहानी से क्या सीख मिली?",opts:["सच बोलना","झूठ बोलना","लड़ना"],ans:0},
+  {title:"सोचो और बताओ",text:"ऐसी कौन-सी चीज़ है जो दिन में चमकती है और रोशनी देती है? सूरज!",q:"दिन में रोशनी कौन देता है?",opts:["चाँद","सूरज","तारा"],ans:1}]}
+];
+let chosenClass="Nursery",currentSubject=0,currentChapter=0,stars=Number(localStorage.getItem("januvaStars")||0),completed=JSON.parse(localStorage.getItem("januvaDone")||"[]");
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("januvaStars",stars);localStorage.setItem("januvaDone",JSON.stringify(completed));$("progress").textContent=stars+" सितारे मिले";}
+function renderClasses(){const names=["Nursery","LKG","UKG","Class 1","Class 2","Class 3"];$("classes").innerHTML=names.map(n=>`<button class="classbtn ${n===chosenClass?"active":""}" onclick="chooseClass('${n}')">${n}</button>`).join("");$("classHint").textContent="चुनी हुई कक्षा: "+chosenClass}
+function chooseClass(n){chosenClass=n;renderClasses();$("content").innerHTML=`<h2>${n} चुनी गई 🌟</h2><p>अब कोई विषय चुनकर सीखना शुरू करें।</p>`}
+function renderSubjects(){$("subjects").innerHTML=subjects.map((s,i)=>`<button class="subject ${s.color}" onclick="openSubject(${i})"><span class="emoji">${s.emoji}</span><b>${s.name}</b><small>${s.chapters.length} छोटे lessons</small></button>`).join("")}
+function openSubject(i){currentSubject=i;const s=subjects[i];$("content").innerHTML=`<h2>${s.emoji} ${s.name} · ${chosenClass}</h2><p class="muted">अपना lesson चुनें।</p>`+s.chapters.map((c,j)=>`<div class="item"><span><b>${j+1}. ${c.title}</b></span><button class="btn primary" onclick="openLesson(${j})">Start</button></div>`).join("")}
+function openLesson(j){currentChapter=j;const c=subjects[currentSubject].chapters[j];$("content").innerHTML=`<h2>${c.title}</h2><div class="lesson">${c.text}</div><button class="btn primary" onclick="speakLesson()">🔊 सुनो</button> <button class="btn" onclick="openQuiz()">Quiz शुरू करें</button><p class="muted">Lesson पढ़ने के बाद quiz हल करें।</p>`}
+function speakLesson(){const c=subjects[currentSubject].chapters[currentChapter];if(!("speechSynthesis" in window)){alert("इस डिवाइस में आवाज़ उपलब्ध नहीं है।");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(c.text);u.lang=/[ऀ-ॿ]/.test(c.text)?"hi-IN":"en-US";speechSynthesis.speak(u)}
+function openQuiz(){const c=subjects[currentSubject].chapters[currentChapter];$("content").innerHTML=`<h2>⭐ छोटा Quiz</h2><p><b>${c.q}</b></p><div>${c.opts.map((o,i)=>`<button class="option" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div><p class="muted" id="quizFeedback">सही जवाब चुनें।</p>`}
+function answerQuiz(i){const c=subjects[currentSubject].chapters[currentChapter];const key=currentSubject+"-"+currentChapter;if(i===c.ans){if(!completed.includes(key)){completed.push(key);stars++;save()}$("content").innerHTML=`<h2>शाबाश! 🎉</h2><div class="lesson">सही जवाब! आपने एक ⭐ सितारा पाया।</div><button class="btn primary" onclick="openSubject(${currentSubject})">अगला Lesson</button>`}else{$("quizFeedback").textContent="कोई बात नहीं! फिर से कोशिश करें।";}}
+function showProgress(){$("content").innerHTML=`<h2>मेरी Progress ⭐</h2><div class="lesson">कुल सितारे: <b>${stars}</b><br>पूरे किए गए lessons: <b>${completed.length}</b></div><button class="btn" onclick="renderSubjects()">विषयों पर वापस जाएँ</button>`}
+renderClasses();renderSubjects();save();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 </script>
 </body></html>
