@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#B69AE8">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<title>JANUVA – The Magical Learning App</title>
+<style>
+:root{--purple:#8065c9;--deep:#6248ad;--lav:#eee6ff;--pink:#ffe5f0;--mint:#ddf7ed;--yellow:#fff1c9;--blue:#e2f1ff;--peach:#ffeadb;--ink:#342b49;--muted:#827b8d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#faf7ff;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(135deg,#9d82dc,#e9c8f5);padding:24px 18px 28px;border-radius:0 0 28px 28px;color:white}
+.header-inner,main{max-width:900px;margin:auto}header h1{margin:0;font-size:30px}header p{margin:5px 0 0}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}
+main{padding:14px}.panel,.course,.progress{background:white;border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 5px 22px #4d367b0d}
+h2{font-size:22px;margin:8px 0}h3{font-size:18px;margin:0 0 9px}.small{color:var(--muted);font-size:14px}
+.classes,.subjects,.actions,.badges{display:flex;flex-wrap:wrap;gap:9px}
+button{border:0;border-radius:15px;padding:11px 14px;background:var(--lav);color:var(--ink);font-size:15px;font-weight:650;cursor:pointer}
+button:focus-visible{outline:3px solid #b69ae8;outline-offset:2px}button:disabled{opacity:.55;cursor:not-allowed}
+button.active,.primary{background:var(--purple);color:white}.subject,.game-card{flex:1 1 135px;min-height:105px;text-align:left;padding:14px}
+.subject:nth-child(1){background:var(--pink)}.subject:nth-child(2){background:var(--lav)}.subject:nth-child(3){background:var(--yellow)}.subject:nth-child(4){background:var(--mint)}.subject:nth-child(5){background:var(--blue)}.subject:nth-child(6){background:var(--peach)}
+.subject .emoji{display:block;font-size:27px}.subject b{display:block;font-size:18px;margin:4px 0}
+.chapter{border:1px solid #eee8f8;border-radius:17px;padding:13px;margin:10px 0}.chapter summary{font-weight:700;cursor:pointer;font-size:16px}
+.lesson{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f8f5ff;border-radius:14px;padding:10px;margin-top:9px}.lesson button{padding:8px 12px;background:var(--purple);color:white}
+.lessonbox{background:#fbf9ff;border-radius:18px;padding:16px;margin-top:14px}.lessonbox p{line-height:1.65}
+.quizopt,.game-choice{display:block;width:100%;text-align:left;margin:8px 0;background:#eee8fb}
+.game-card{background:#f4edff}.feedback{font-weight:700;padding:11px;border-radius:12px;background:#f4edff;margin-top:12px;min-height:42px}
+.statgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#f7f2ff;border-radius:17px;padding:13px;font-size:14px}.stat strong{font-size:25px;display:block;color:var(--purple)}
+.badge{background:#fff1c9;border-radius:14px;padding:9px 11px;font-weight:700;font-size:14px}.bar{height:10px;background:#eee8fb;border-radius:9px;overflow:hidden}.bar>div{height:100%;background:linear-gradient(90deg,#8065c9,#c4a8f1);border-radius:9px}
+.notice{padding:12px;border-radius:14px;background:#f5f0ff;margin:10px 0;line-height:1.5}.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:#f1ebff;color:#6248ad;font-size:12px;font-weight:700}
+.star-pop{font-size:30px;display:inline-block;animation:pop .55s ease-in-out}@keyframes pop{0%{transform:scale(.3);opacity:.2}70%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+footer{text-align:center;color:#898197;padding:24px;font-size:13px}[hidden]{display:none!important}
+@media(min-width:650px){.statgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:420px){header h1{font-size:26px}.lesson{align-items:flex-start}.lesson button{font-size:13px;padding:8px}.panel,.course,.progress{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div class="topline"><div><h1>🌟 JANUVA</h1><p>The Magical Learning App · Learn • Play • Grow</p></div><span style="font-size:34px">🐰</span></div></div></header>
+<main>
+<section class="panel" id="home">
+<div class="actions" style="justify-content:space-between"><span class="pill">LITTLE STEPS, BIG DREAMS</span><button id="langBtn" onclick="toggleLanguage()">🌐 हिन्दी + English</button></div>
+<h2 id="welcomeTitle">नमस्ते, Little Explorer! ✨</h2>
+<p class="small" id="welcomeText">अपनी कक्षा चुनो और आज कुछ नया सीखो।</p>
+<h3 id="classHeading">अपनी कक्षा चुनें</h3><div class="classes" id="classes"></div><p class="small" id="selectedClass"></p>
+</section>
+<section class="panel" id="subjectPanel"><h2 id="subjectHeading">📚 विषय चुनें</h2><p class="small" id="subjectHint">किस विषय से शुरुआत करना चाहोगे?</p><div class="subjects" id="subjects"></div></section>
+<section class="course" id="course" hidden></section>
+<section class="panel" id="gamesPanel"><h2>🎮 Mini Games / छोटे खेल</h2><p class="small">खेलो, सोचो और सीखो।</p><div class="subjects" id="gamesList"></div></section>
+<section class="course" id="gamePage" hidden></section>
+<section class="progress" id="progressPanel">
+<h2>🏆 My Progress / मेरी प्रगति</h2>
+<div class="statgrid">
+<div class="stat">⭐ Total Stars<strong id="totalStars">0</strong></div>
+<div class="stat">📚 Lessons completed<strong id="totalLessons">0</strong></div>
+<div class="stat">🎮 Games won<strong id="gamesWon">0</strong></div>
+<div class="stat">🏅 Badges earned<strong id="badgeCount">0</strong></div>
+</div>
+<h3 style="margin-top:20px">Class-wise progress / कक्षा के अनुसार प्रगति</h3><div id="classProgress"></div>
+<h3 style="margin-top:20px">My badges / मेरे बैज</h3><div class="badges" id="badges"></div>
+<div class="notice small">प्रगति इसी डिवाइस के ब्राउज़र में सेव होती है। ब्राउज़र का डेटा मिटाने पर प्रगति भी मिट सकती है।</div>
+<button onclick="resetProgress()">↻ Reset progress / प्रगति रीसेट</button>
+</section>
+</main>
+<footer>JANUVA · सीखो, खेलो और आगे बढ़ो ✨</footer>
+<script>
+"use strict";
+const classNames=["Nursery","LKG","UKG","Class 1","Class 2","Class 3"];
+const subjects=[
+{id:"en",name:"English",icon:"🔤",chapters:["Alphabet and sounds","My first words","Colours and shapes","My family","Animals around us","Naming words","Action words","Opposites","Simple sentences","Reading time"]},
+{id:"hi",name:"Hindi",icon:"अ",chapters:["स्वर और व्यंजन","अक्षर पहचान","मात्राओं की दुनिया","दो और तीन अक्षर के शब्द","रंग और परिवार","संज्ञा परिचय","विलोम शब्द","समानार्थी शब्द","सरल वाक्य","कविता और कहानी"]},
+{id:"ma",name:"Maths",icon:"🔢",chapters:["गिनती और संख्या","संख्या क्रम","बड़ा और छोटा","जोड़","घटाव","आकार और आकृतियाँ","पैटर्न","लंबाई और मापन","समय","आँकड़े और चित्र"]},
+{id:"ev",name:"EVS",icon:"🌱",chapters:["मेरा शरीर","मेरा परिवार","स्वस्थ भोजन","फल और सब्जियाँ","पौधे","जानवर और उनके घर","पानी","हवा और मौसम","मेरा पड़ोस","स्वच्छता और सुरक्षा"]},
+{id:"gk",name:"GK",icon:"🌍",chapters:["मेरा स्कूल","रंग और आकार","भारत परिचय","राष्ट्रीय प्रतीक","दिन और महीने","खेल","वाहन और यातायात","पेशे","प्रकृति","अच्छी आदतें"]},
+{id:"st",name:"Stories & Games",icon:"📖",chapters:["नन्हा खरगोश","प्यासा कौआ","शेर और चूहा","ईमानदार लकड़हारा","चित्र से कहानी","शब्द खेल","गिनती खेल","याददाश्त खेल","पहेलियाँ","मिलकर खेलना"]}
+];
+// अलग कक्षाओं के लिए पाठ का स्तर और अभ्यास
+const levelNotes={
+"Nursery":"चित्र देखो, नाम बोलो और चीज़ पहचानो।",
+"LKG":"नाम पहचानो, बोलो और अक्षर/संख्या का अभ्यास करो।",
+"UKG":"उदाहरण पढ़ो और एक छोटा अभ्यास खुद करो।",
+"Class 1":"नियम समझो, उदाहरण देखो और दो सवाल हल करो।",
+"Class 2":"सीखी हुई बात को नए उदाहरण में इस्तेमाल करो।",
+"Class 3":"कारण बताओ, तुलना करो और खुद एक उदाहरण बनाओ।"
+};
+const lessonSuffix=["पहचानो और समझो","उदाहरण देखो","बोलकर अभ्यास","खुद करके देखो","छोटी चुनौती"];
+const lessonExamples={
+en:["A is for apple. Say the sound /a/ and name another word beginning with A.","A naming word tells us the name of a person, place, animal or thing. Example: child, park, dog, book.","An action word tells what someone does. Examples: run, read, jump and write."],
+hi:["हिंदी में स्वर और व्यंजन मिलकर शब्द बनाते हैं। अक्षर को पहचानो और उसका साफ़ उच्चारण करो।","संज्ञा किसी व्यक्ति, स्थान, वस्तु या जानवर के नाम को कहते हैं। जैसे—रीना, दिल्ली, किताब, गाय।","विलोम शब्दों के अर्थ एक-दूसरे के उलटे होते हैं। जैसे—दिन/रात, छोटा/बड़ा।"],
+ma:["गिनती में हर संख्या की अपनी जगह होती है। वस्तुओं को एक-एक करके गिनो और संख्या बोलो।","जोड़ने का अर्थ चीज़ों को एक साथ मिलाना है। जैसे 2 आम और 3 आम मिलाकर 5 आम होते हैं।","घटाने का अर्थ किसी समूह में से कुछ चीज़ें कम करना है। जैसे 7 में से 2 कम करने पर 5 बचते हैं।"],
+ev:["पौधों को बढ़ने के लिए पानी, हवा, धूप और मिट्टी की ज़रूरत होती है। पौधे हमें भोजन और छाया भी देते हैं।","स्वस्थ रहने के लिए साफ़ पानी, पौष्टिक भोजन, नींद और रोज़मर्रा की सफ़ाई ज़रूरी हैं।","जानवर अलग-अलग जगहों पर रहते हैं। कुछ पानी में, कुछ पेड़ों पर और कुछ ज़मीन पर रहते हैं।"],
+gk:["भारत की राजधानी नई दिल्ली है। हमारा राष्ट्रीय ध्वज तिरंगा कहलाता है।","एक सप्ताह में सात दिन होते हैं—सोमवार, मंगलवार, बुधवार, गुरुवार, शुक्रवार, शनिवार और रविवार।","अच्छी आदतों में समय पर काम करना, साफ़-सफाई रखना और दूसरों की मदद करना शामिल है।"],
+st:["कहानी ध्यान से सुनो। पात्रों के नाम और कहानी में हुई मुख्य घटना याद रखो।","पहेली हल करने से पहले सवाल को ध्यान से पढ़ो। संकेतों को जोड़कर जवाब सोचो।","खेल में नियम मानना, अपनी बारी का इंतज़ार करना और सबके साथ अच्छा व्यवहार करना ज़रूरी है।"]
+};
+let selected=localStorage.getItem("januvaClass")||"Nursery";
+if(!classNames.includes(selected)) selected="Nursery";
+let currentSubject=null,uiLang=localStorage.getItem("januvaLang")||"both";
+let completed=safeArray("januvaCompleted"),gameWins=safeArray("januvaGameWins");
+const $=id=>document.getElementById(id);
+function safeArray(key){try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
+function save(){localStorage.setItem("januvaCompleted",JSON.stringify(completed));localStorage.setItem("januvaGameWins",JSON.stringify(gameWins))}
+function bilingual(en,hi){return uiLang==="en"?en:uiLang==="hi"?hi:en+" / "+hi}
+function toggleLanguage(){uiLang=uiLang==="both"?"en":uiLang==="en"?"hi":"both";localStorage.setItem("januvaLang",uiLang);renderAll()}
+function renderAll(){
+$("langBtn").textContent=uiLang==="both"?"🌐 हिन्दी + English":uiLang==="en"?"🌐 English":"🌐 हिन्दी";
+$("welcomeTitle").textContent=bilingual("Hello, Little Explorer! ✨","नमस्ते, Little Explorer! ✨");
+$("welcomeText").textContent=bilingual("Choose your class and learn something new today.","अपनी कक्षा चुनो और आज कुछ नया सीखो।");
+$("classHeading").textContent=bilingual("Choose your class","अपनी कक्षा चुनें");
+$("subjectHeading").textContent=bilingual("Choose a subject","विषय चुनें");
+$("subjectHint").textContent=bilingual("Which subject would you like to explore?","किस विषय से शुरुआत करना चाहोगे?");
+renderClasses();renderSubjects();renderGames();renderProgress();
+if(currentSubject&&!$("course").hidden)openSubject(currentSubject);
+}
+function renderClasses(){$("classes").innerHTML=classNames.map(c=>`<button class="${c===selected?"active":""}" onclick="pickClass('${c}')">${c}</button>`).join("");$("selectedClass").textContent=bilingual("Selected: "+selected,"चुनी हुई कक्षा: "+selected)}
+function pickClass(c){selected=c;localStorage.setItem("januvaClass",c);currentSubject=null;$("course").hidden=true;$("gamePage").hidden=true;showMain(true);renderClasses();renderProgress()}
+function renderSubjects(){$("subjects").innerHTML=subjects.map(s=>`<button class="subject" onclick="openSubject('${s.id}')"><span class="emoji">${s.icon}</span><b>${s.name}</b><span class="small">${bilingual("10 chapters · 50 activities","10 अध्याय · 50 गतिविधियाँ")}</span></button>`).join("")}
+function showMain(show){$("home").hidden=!show;$("subjectPanel").hidden=!show;$("gamesPanel").hidden=!show;$("progressPanel").hidden=!show}
+function makeKey(c,id,ci,li){return `${c}|${id}|${ci}|${li}`}
+function openSubject(id){
+currentSubject=id;showMain(false);$("gamePage").hidden=true;const s=subjects.find(x=>x.id===id);$("course").hidden=false;
+$("course").innerHTML=`<button onclick="backHome()">← ${bilingual("Home","होम")}</button><h2>${s.icon} ${s.name} · ${selected}</h2><p class="small">${levelNotes[selected]} ${bilingual("Each chapter has five learning steps.","हर अध्याय में सीखने के पाँच चरण हैं।")}</p>`+
+s.chapters.map((ch,i)=>`<details class="chapter"><summary>Chapter ${i+1}: ${ch} <span class="pill">${completed.filter(k=>k.startsWith(`${selected}|${id}|${i}|`)).length}/5</span></summary>${lessonSuffix.map((sf,j)=>{const key=makeKey(selected,id,i,j),done=completed.includes(key);return `<div class="lesson"><span>${j+1}. ${sf} ${done?"⭐":""}</span><button onclick="openLesson('${id}',${i},${j})">${done?bilingual("Review","दोहराएँ"):bilingual("Open","खोलें")}</button></div>`}).join("")}</details>`).join("");
+$("course").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function backHome(){$("course").hidden=true;$("gamePage").hidden=true;currentSubject=null;showMain(true);renderProgress()}
+function lessonCopy(id,chapter,step){
+const arr=lessonExamples[id],example=arr[step%arr.length];
+const extra=id==="ma"?(selected==="Nursery"?"खिलौनों या उँगलियों से गिनती करके देखो।":selected==="LKG"||selected==="UKG"?"चित्र बनाकर संख्या लिखो और गिनो।":"अपनी कॉपी में दो नए उदाहरण हल करो।") : levelNotes[selected];
+return `${bilingual("Today's topic: "+chapter,"आज का विषय: "+chapter)} ${example} ${extra}`;
+}
+function openLesson(id,ci,li){
+const s=subjects.find(x=>x.id===id),ch=s.chapters[ci],key=makeKey(selected,id,ci,li);
+$("course").innerHTML=`<button onclick="openSubject('${id}')">← ${bilingual("Back to chapters","अध्यायों पर वापस")}</button><h2>${s.icon} ${ch}</h2><div class="lessonbox"><span class="pill">${selected} · ${bilingual("Step","चरण")} ${li+1}/5</span><h3 style="margin-top:10px">${lessonSuffix[li]}</h3><p>${lessonCopy(id,ch,li)}</p><div class="notice">${bilingual("Try it: explain one thing you learned, then practise it in your notebook or with a trusted adult.","करके देखो: सीखी हुई एक बात अपने शब्दों में बताओ और कॉपी में अभ्यास करो।")}</div><button onclick="speakLesson('${encodeURIComponent(ch)}')">🔊 ${bilingual("Listen","सुनें")}</button></div><div class="lessonbox"><h3>⭐ Quick check / छोटा अभ्यास</h3><p>${id==="ma"?"2 + 3 = ?":id==="hi"?"'दिन' का विलोम क्या है?":id==="en"?"Which is a naming word?":id==="ev"?"पौधों को बढ़ने के लिए क्या चाहिए?":id==="gk"?"एक सप्ताह में कितने दिन होते हैं?":"कहानी सुनते समय क्या करना चाहिए?"}</p><div id="lessonChoices"></div><div id="lessonFeedback" class="feedback"></div></div><button class="primary" style="margin-top:14px" onclick="finishLesson('${key}','${id}')">✓ ${bilingual("Complete learning step","सीखने का चरण पूरा करें")}</button>`;
+const choices={ma:[["4","5","6"],1],hi:[["रात","सुबह","दोपहर"],0],en:[["Run","Book","Quickly"],1],ev:[["पानी और धूप","प्लास्टिक","धुआँ"],0],gk:[["5","7","10"],1],st:[["ध्यान से सुनना","शोर करना","बीच में रोकना"],0]};
+const q=choices[id];$("lessonChoices").innerHTML=q[0].map((v,i)=>`<button class="quizopt" onclick="lessonCheck(${i===q[1]})">${String.fromCharCode(65+i)}. ${v}</button>`).join("");
+$("course").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function lessonCheck(ok){$("lessonFeedback").textContent=ok?bilingual("Correct! Well done!","सही जवाब! बहुत खूब!") :bilingual("Try once more. You can do it!","एक बार और कोशिश करो!") }
+function speakLesson(encoded){const t=decodeURIComponent(encoded);if("speechSynthesis"in window){const u=new SpeechSynthesisUtterance(t);u.lang=uiLang==="en"?"en-IN":"hi-IN";speechSynthesis.cancel();speechSynthesis.speak(u)}}
+function finishLesson(key,id){if(!completed.includes(key)){completed.push(key);save()}renderProgress();openSubject(id)}
+const games=[["🔤","Word Match","शब्द मिलान"],["🔢","Maths Challenge","गणित चुनौती"],["🎨","Colour Finder","रंग पहचानो"],["🧠","Memory Match","याददाश्त खेल"],["🐾","Animal Quiz","जानवर पहचानो"]];
+function renderGames(){$("gamesList").innerHTML=games.map((g,i)=>`<button class="game-card" onclick="startGame(${i})"><span style="font-size:28px">${g[0]}</span><br><b>${bilingual(g[1],g[2])}</b></button>`).join("")}
+function startGame(n){showMain(false);$("course").hidden=true;$("gamePage").hidden=false;const g=games[n];$("gamePage").innerHTML=`<button onclick="backHome()">← ${bilingual("Home","होम")}</button><h2>${g[0]} ${bilingual(g[1],g[2])}</h2><p class="small">${bilingual("Finish the activity to earn a star.","गतिविधि पूरी करके स्टार कमाओ।")}</p><div id="gameArea"></div><div id="gameFeedback" class="feedback" aria-live="polite"></div>`;if(n===0)gameQuestion("Apple का हिंदी अर्थ?",["सेब","गेंद","बिल्ली"],0,"word");if(n===1)gameQuestion("6 + 2 = ?",["7","8","9"],1,"math");if(n===2)gameQuestion("हरा रंग कौन-सा है?",["🔴 लाल","🟢 हरा","🔵 नीला"],1,"colour");if(n===4)gameQuestion("म्याऊँ कौन करता है?",["🐶 कुत्ता","🐱 बिल्ली","🐮 गाय"],1,"animal");if(n===3)memoryGame();$("gamePage").scrollIntoView({behavior:"smooth"})}
+function gameQuestion(q,opts,correct,id){$("gameArea").innerHTML=`<h3>${q}</h3>`+opts.map((o,i)=>`<button class="game-choice" onclick="gameAnswer(${i},${correct},'${id}')">${o}</button>`).join("")}
+function gameAnswer(i,correct,id){const fb=$("gameFeedback");if(fb.dataset.won==="1")return;if(i===correct){fb.dataset.won="1";gameWins.push(id+"-"+Date.now());save();fb.innerHTML=`<span class="star-pop">⭐</span> ${bilingual("Correct! You earned a star!","सही जवाब! तुम्हें एक स्टार मिला!")}`;renderProgress()}else{fb.textContent=bilingual("Not quite. Try again!","अभी नहीं। फिर कोशिश करो!")}}
+function memoryGame(){const pair=["🍎","⭐","🐰","🌈"],cards=[...pair,...pair].sort(()=>Math.random()-.5);let opened=[],matched=[];$("gameArea").innerHTML=`<h3>${bilingual("Find all matching pairs","एक जैसे जोड़े मिलाओ")}</h3><div class="subjects" id="memoryGrid"></div>`;function draw(){$("memoryGrid").innerHTML=cards.map((c,i)=>`<button class="game-card" aria-label="Card ${i+1}" onclick="flipCard(${i})">${matched.includes(i)||opened.includes(i)?c:"❔"}</button>`).join("")}window.flipCard=i=>{if(matched.includes(i)||opened.includes(i)||opened.length===2||$("gameFeedback").dataset.won==="1")return;opened.push(i);draw();if(opened.length===2){if(cards[opened[0]]===cards[opened[1]]){matched.push(...opened);opened=[];draw();if(matched.length===cards.length){$("gameFeedback").dataset.won="1";gameWins.push("memory-"+Date.now());save();$("gameFeedback").innerHTML=`<span class="star-pop">⭐</span> ${bilingual("All pairs found! Star earned!","सारे जोड़े मिल गए! स्टार मिला!")}`;renderProgress()}}else{setTimeout(()=>{opened=[];draw()},650)}}};draw()}
+function renderProgress(){
+const stars=completed.length+gameWins.length,badges=[];
+if(completed.length>=1)badges.push("🌱 First Lesson / पहला पाठ");
+if(completed.length>=5)badges.push("📚 Learning Star / सीखने का सितारा");
+if(completed.length>=10)badges.push("🏆 Super Learner / सुपर लर्नर");
+if(gameWins.length>=1)badges.push("🎮 Game Champion / गेम चैंपियन");
+if(stars>=20)badges.push("✨ 20 Star Hero / 20 स्टार हीरो");
+$("totalStars").textContent=stars;$("totalLessons").textContent=completed.length;$("gamesWon").textContent=gameWins.length;$("badgeCount").textContent=badges.length;
+$("badges").innerHTML=badges.length?badges.map(b=>`<span class="badge">${b}</span>`).join(""):`<span class="small">${bilingual("Complete a lesson or game to earn your first badge.","पहला बैज पाने के लिए एक पाठ या खेल पूरा करो।")}</span>`;
+$("classProgress").innerHTML=classNames.map(c=>{const n=completed.filter(k=>k.startsWith(c+"|")).length,total=subjects.length*10*5,p=Math.round(n/total*100);return `<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${c}</b><span class="small">${n}/${total} · ${p}%</span></div><div class="bar"><div style="width:${p}%"></div></div></div>`}).join("");
+}
+function resetProgress(){if(!confirm("क्या तुम अपनी सारी प्रगति रीसेट करना चाहते हो?"))return;completed=[];gameWins=[];save();r
+renderProgress()}
+enderAll();
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>
