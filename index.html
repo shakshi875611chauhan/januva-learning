@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#B69AE8">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<title>JANUVA – The Magical Learning App</title>
+<style>
+:root{--purple:#8065c9;--lav:#eee6ff;--pink:#ffe5f0;--mint:#ddf7ed;--yellow:#fff1c9;--blue:#e2f1ff;--peach:#ffeadb;--ink:#342b49}
+*{box-sizing:border-box}body{margin:0;background:#faf7ff;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(135deg,#b69ae8,#e9c8f5);padding:24px 18px 28px;border-radius:0 0 28px 28px;color:white}
+header h1{margin:0;font-size:30px}header p{margin:5px 0 0}
+main{max-width:850px;margin:auto;padding:16px}
+.panel,.course,.progress{background:white;border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 5px 22px #4d367b0d}
+h2{font-size:23px;margin:8px 0}h3{margin:0 0 8px;font-size:20px}
+.small{color:#827b8d}.classes,.subjects,.actions{display:flex;flex-wrap:wrap;gap:10px}
+button{border:0;border-radius:16px;padding:12px 16px;background:var(--lav);color:var(--ink);font-size:16px;font-weight:650;cursor:pointer}
+button.active,.primary{background:var(--purple);color:white}
+.subject{flex:1 1 145px;min-height:105px;text-align:left;padding:16px}
+.subject:nth-child(1){background:var(--pink)}.subject:nth-child(2){background:var(--lav)}.subject:nth-child(3){background:var(--yellow)}.subject:nth-child(4){background:var(--mint)}.subject:nth-child(5){background:var(--blue)}.subject:nth-child(6){background:var(--peach)}
+.subject b{display:block;font-size:19px}.subject span{display:block;font-size:27px}
+.chapter{border:1px solid #eee8f8;border-radius:17px;padding:14px;margin:10px 0}
+.chapter summary{font-weight:700;cursor:pointer;font-size:17px}
+.lesson{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f8f5ff;border-radius:14px;padding:10px;margin-top:9px}
+.lesson button{padding:9px 13px;background:var(--purple);color:white}
+.lessonbox{background:#fbf9ff;border-radius:18px;padding:16px;margin-top:14px}
+.lessonbox p{line-height:1.6}
+.quizopt{display:block;width:100%;text-align:left;margin:8px 0;background:#eee8fb}
+#message{font-weight:700;margin-top:10px}
+footer{text-align:center;color:#898197;padding:24px;font-size:13px}
+@media(max-width:420px){header h1{font-size:26px}.lesson{align-items:flex-start}.lesson button{font-size:14px}}
+</style>
+</head>
+<body>
+<header><h1>🌟 JANUVA</h1><p>The Magical Learning App · Learn • Play • Grow</p></header>
+<main>
+<section class="panel">
+<h2>Choose your class</h2>
+<div class="classes" id="classes"></div>
+<p class="small" id="selectedClass"></p>
+</section>
+<section>
+<h2>Choose your topic</h2><p class="small">किसी विषय को चुनकर उसके Chapters खोलें।</p>
+<div class="subjects" id="subjects"></div>
+</section>
+<section class="course" id="course" hidden></section>
+<section class="progress">
+<h2>My Progress ⭐</h2>
+<p id="progressText">अभी कोई Lesson पूरा नहीं हुआ।</p>
+<button onclick="resetProgress()">Reset progress</button>
+</section>
+</main>
+<footer>JANUVA · सीखो, खेलो और आगे बढ़ो ✨</footer>
+<script>
+const classNames=["Nursery","LKG","UKG","Class 1","Class 2","Class 3"];
+const subjects=[
+ {id:"en",name:"English",icon:"🔤",color:"pink"},
+ {id:"hi",name:"Hindi",icon:"अ",color:"lav"},
+ {id:"ma",name:"Maths",icon:"🔢",color:"yellow"},
+ {id:"ev",name:"EVS",icon:"🌱",color:"mint"},
+ {id:"gk",name:"GK",icon:"🌍",color:"blue"},
+ {id:"st",name:"Stories & Games",icon:"📚",color:"peach"}
+];
+// हर कक्षा के लिए अलग स्तर के 10 अध्याय प्रति विषय
+const syllabus={
+"Nursery":{
+en:["Alphabet fun","Capital letters","Small letters","Letter sounds","Vowels intro","My first words","Colours","My family words","Animals words","Picture reading"],
+hi:["स्वर परिचय","व्यंजन परिचय","चित्र पहचान","अ से अनार","आ से आम","इ और ई","उ और ऊ","रंगों के नाम","परिवार के शब्द","सरल बोलना"],
+ma:["गिनती 1–5","गिनती 6–10","बड़ा और छोटा","लंबा और छोटा","आकार पहचान","रंग और आकार","एक और अनेक","ऊपर और नीचे","मिलान करना","क्रम लगाना"],
+ev:["मेरा शरीर","मेरे परिवार","फल पहचान","सब्जियाँ पहचान","पालतू जानवर","जंगली जानवर","पक्षी","फूल और पेड़","स्वच्छता","मौसम"],
+gk:["मेरा नाम","मेरा स्कूल","रंग पहचान","फल पहचान","जानवर पहचान","पक्षी पहचान","खिलौने","वाहन","शरीर के अंग","अच्छी आदतें"],
+st:["रंगों की कहानी","नन्हा खरगोश","मेरी पहली कविता","आकारों का खेल","फल पहचान खेल","जानवरों की आवाज़","मिलान खेल","याददाश्त खेल","चित्र कहानी","अच्छी आदतों की कहानी"]},
+"LKG":{
+en:["Alphabet revision","Letter tracing","Beginning sounds","Two-letter words","Vowels","Rhyming words","Naming words","Colours and shapes","My sentences","Picture comprehension"],
+hi:["स्वर दोहराव","व्यंजन दोहराव","अक्षर लेखन","दो अक्षर के शब्द","तीन अक्षर के शब्द","आ की मात्रा","इ की मात्रा","ई की मात्रा","शब्द और चित्र","सरल वाक्य"],
+ma:["गिनती 1–20","संख्या पहचान","संख्या क्रम","जोड़ का परिचय","घटाव का परिचय","आकार","तुलना","लंबाई","वस्तुओं का वर्गीकरण","पैटर्न"],
+ev:["मेरा शरीर","परिवार और रिश्ते","घर के कमरे","स्कूल","फल और सब्जियाँ","जानवरों के घर","पक्षी","पानी","स्वच्छता","मौसम"],
+gk:["राष्ट्रीय प्रतीक परिचय","रंग और आकार","फल और सब्जियाँ","पालतू पशु","जंगली पशु","पक्षी","वाहन","खेल","त्योहार","सुरक्षा नियम"],
+st:["सच्चा मित्र","चतुर खरगोश","साफ-सफाई","गिनती का खेल","अक्षर खोजो","छाया पहचानो","चित्र क्रम","याद करो","रंग भरो","साझा करने की कहानी"]},
+"UKG":{
+en:["Alphabet and sounds","Three-letter words","Word families","Vowels and consonants","Articles a/an","Naming words","Action words","Opposites","Simple sentences","Reading practice"],
+hi:["स्वर और व्यंजन","मात्रा पहचान","आ की मात्रा","इ और ई की मात्रा","उ और ऊ की मात्रा","ए और ऐ की मात्रा","ओ और औ की मात्रा","दोहे और कविता","विलोम शब्द","वाक्य पढ़ना"],
+ma:["गिनती 1–50","संख्या पहले-बाद","दहाई का परिचय","जोड़","घटाव","आकार और आकृतियाँ","मापना","समय का परिचय","पैसे का परिचय","आँकड़े और चित्र"],
+ev:["मेरा शरीर और इंद्रियाँ","स्वस्थ भोजन","परिवार","मेरा पड़ोस","पौधे","जानवर","जल के स्रोत","हवा","मौसम और ऋतु","सड़क सुरक्षा"],
+gk:["भारत परिचय","राष्ट्रीय ध्वज","राष्ट्रीय पशु-पक्षी","प्रसिद्ध स्थान","दिशाएँ","दिन और महीने","खेल","आविष्कार परिचय","पेशे","अच्छी आदतें"],
+st:["ईमानदार लकड़हारा","प्यासा कौआ","शेर और चूहा","शब्द पहेली","गिनती चुनौती","आकार खोजो","क्रम बनाओ","चित्र से कहानी","सुनो और बताओ","सहयोग का खेल"]},
+"Class 1":{
+en:["Alphabet review","Phonics","Three-letter words","Naming words","One and many","Pronouns","Doing words","Articles","Opposites","Sentence reading"],
+hi:["वर्णमाला","मात्राएँ","शब्द निर्माण","संज्ञा परिचय","लिंग","वचन","समानार्थी शब्द","विलोम शब्द","सरल वाक्य","अपठित गद्यांश"],
+ma:["संख्या 1–100","दहाई और इकाई","तुलना","जोड़ बिना हासिल","घटाव बिना उधार","आकार","मापन","समय","पैसे","आँकड़े"],
+ev:["मेरा परिवार","शरीर और इंद्रियाँ","भोजन","कपड़े","मेरा घर","मेरा स्कूल","पौधे","जानवर","पानी और हवा","यातायात"],
+gk:["मेरा भारत","राष्ट्रीय प्रतीक","राज्य और राजधानी परिचय","प्रसिद्ध व्यक्तित्व","त्योहार","खेल","पुस्तकें और लेखक परिचय","विज्ञान के आश्चर्य","सुरक्षा","पर्यावरण"],
+st:["पंचतंत्र परिचय","नैतिक कहानियाँ","कविता पाठ","शब्द खेल","गणित पहेली","चित्र वर्णन","सही क्रम","स्मृति खेल","भूमिका अभिनय","रचनात्मक सोच"]},
+"Class 2":{
+en:["Nouns","Common and proper nouns","Pronouns","Verbs","Adjectives","Articles","Prepositions","Punctuation","Tenses introduction","Comprehension"],
+hi:["संज्ञा","सर्वनाम","क्रिया","विशेषण","लिंग","वचन","पर्यायवाची","विलोम","मुहावरे परिचय","अनुच्छेद लेखन"],
+ma:["तीन अंकों की संख्या","स्थानिक मान","जोड़ हासिल सहित","घटाव उधार सहित","गुणा परिचय","भाग परिचय","भिन्न परिचय","मापन","समय और कैलेंडर","धन और आँकड़े"],
+ev:["परिवार और समाज","स्वस्थ जीवन","भोजन के स्रोत","पौधों के भाग","जानवर और आवास","जल चक्र परिचय","हवा और मौसम","पृथ्वी और आकाश","यातायात और संचार","पर्यावरण संरक्षण"],
+gk:["भारत के राज्य","राजधानियाँ परिचय","राष्ट्रीय प्रतीक","विश्व के महाद्वीप परिचय","महासागर परिचय","महान व्यक्तित्व","खेल और खिलाड़ी","विज्ञान तथ्य","कंप्यूटर परिचय","सामान्य सुरक्षा"],
+st:["अकबर-बीरबल कथा","पंचतंत्र कथा","लोककथा","कविता और लय","शब्द पहेली","संख्या पहेली","तर्क खेल","चित्र से लेखन","कहानी का अंत","टीमवर्क खेल"]},
+"Class 3":{
+en:["Nouns and kinds","Pronouns","Verbs and tenses","Adjectives","Adverbs introduction","Articles and determiners","Prepositions","Conjunctions","Punctuation","Reading and writing"],
+hi:["संज्ञा के भेद","सर्वनाम","विशेषण","क्रिया और काल","लिंग और वचन","पर्यायवाची","विलोम","अनेक शब्दों के लिए एक शब्द","विराम चिह्न","पत्र और अनुच्छेद"],
+ma:["चार अंकों की संख्या","स्थानिक मान","जोड़ और घटाव","गुणा","भाग","गुणज और पैटर्न","भिन्न","लंबाई और भार","समय और धन","आँकड़ों का चित्रण"],
+ev:["जीवित और निर्जीव","पौधों का जीवन","जानवरों का जीवन","मानव शरीर","पोषण और स्वास्थ्य","जल और उसके उपयोग","वायु और मौसम","पृथ्वी और अंतरिक्ष","संसाधन संरक्षण","समुदाय और परिवहन"],
+gk:["भारत का भूगोल","राज्य और राजधानियाँ","राष्ट्रीय प्रतीक","विश्व भूगोल परिचय","महान भारतीय","खेल जगत","आविष्कार और खोज","कंप्यूटर और तकनीक","पर्यावरण दिवस","समसामयिक सामान्य ज्ञान परिचय"],
+st:["प्रेरक लोककथाएँ","पंचतंत्र की सीख","ऐतिहासिक बाल कथाएँ","कविता लेखन","शब्द और भाषा खेल","गणितीय तर्क","विज्ञान पहेली","रचनात्मक लेखन","कहानी सुनाना","समस्या समाधान खेल"]}
+};
+const lessonSuffix={
+en:["पहचानो और समझो","उदाहरण देखो","बोलकर अभ्यास","पढ़कर अभ्यास","छोटी गतिविधि"],
+hi:["पहचान और उच्चारण","उदाहरण पढ़ो","लिखने का अभ्यास","शब्दों में प्रयोग","अभ्यास गतिविधि"],
+ma:["अवधारणा समझो","हल किया उदाहरण","साथ में अभ्यास","खुद हल करो","छोटी चुनौती"],
+ev:["जानो और समझो","चित्रों से सीखो","आसपास उदाहरण","सही उत्तर चुनो","सीख की गतिविधि"],
+gk:["परिचय","मुख्य तथ्य","चित्र/उदाहरण","याद करके बताओ","क्विज़ अभ्यास"],
+st:["कहानी/खेल से परिचय","ध्यान से देखो","सोचो और बताओ","खुद करके देखो","सीख दोहराओ"]
+};
+let selected="Nursery", currentSubject=null, completed=JSON.parse(localStorage.getItem("januvaCompleted")||"[]");
+const $=id=>document.getElementById(id);
+function renderClasses(){ $("classes").innerHTML=classNames.map(c=>`<button class="${c===selected?'active':''}" onclick="pickClass('${c}')">${c}</button>`).join("");$("selectedClass").textContent="Selected Class: "+selected;}
+function pickClass(c){selected=c;renderClasses();renderSubjects();$("course").hidden=true;currentSubject=null;}
+function renderSubjects(){$("subjects").innerHTML=subjects.map(s=>{let count=syllabus[selected][s.id].length*5;return `<button class="subject" onclick="openSubject('${s.id}')"><span>${s.icon}</span><b>${s.name}</b>${count} lessons · 10 chapters</button>`}).join("");}
+function openSubject(id){currentSubject=id;const s=subjects.find(x=>x.id===id);const chapters=syllabus[selected][id];$("course").hidden=false;$("course").innerHTML=`<h2>${s.icon} ${s.name} · ${selected}</h2><p class="small">इस विषय में 10 Chapters और 50 छोटे Lessons हैं।</p>`+chapters.map((ch,i)=>`<details class="chapter"><summary>Chapter ${i+1}: ${ch} <span class="small"> · 5 lessons</span></summary>${lessonSuffix[id].map((suf,j)=>{let key=`${selected}|${id}|${i}|${j}`;let title=`${ch} – ${suf}`;return `<div class="lesson"><span>${j+1}. ${title}${completed.includes(key)?" ⭐":""}</span><button onclick="openLesson('${id}',${i},${j})">Start</button></div>`}).join("")}</details>`).join("");$("course").scrollIntoView({behavior:"smooth",block:"start"});}
+function lessonText(id,chapter,lesson){let subject=subjects.find(x=>x.id===id).name;return `आज हम ${chapter} के बारे में सीखेंगे। पहले नाम ध्यान से पढ़ो, फिर अपने आसपास इसका उदाहरण खोजो। इसे बोलकर दोहराओ और अपनी कॉपी में अभ्यास करो।`; }
+function openLesson(id,ci,li){let chapter=syllabus[selected][id][ci], title=lessonSuffix[id][li];let key=`${selected}|${id}|${ci}|${li}`;let box=document.createElement("div");box.className="lessonbox";box.id="activeLesson";box.innerHTML=`<h3>📖 ${chapter}</h3><p><b>${title}</b></p><p>${lessonText(id,chapter,li)}</p><div class="actions"><button onclick="speakLesson('${id}',${ci},${li})">🔊 सुनो</button><button class="primary" onclick="showQuiz('${id}',${ci},${li})">Quiz खेलो</button></div><div id="quizArea"></div><div id="message"></div><button style="margin-top:12px" onclick="finishLesson('${key}')">Lesson पूरा हुआ ⭐</button>`;$("course").appendChild(box);box.scrollIntoView({behavior:"smooth",block:"center"});}
+function speakLesson(id,ci,li){if(!("speechSynthesis"in window)){alert("इस डिवाइस में आवाज़ उपलब्ध नहीं है।");return;}let text=lessonText(id,syllabus[selected][id][ci],li);let u=new SpeechSynthesisUtterance(text);u.lang=id==="en"?"en-IN":"hi-IN";speechSynthesis.cancel();speechSynthesis.speak(u);}
+function showQuiz(id,ci,li){let q=$("quizArea");q.innerHTML=`<h3>⭐ छोटा Quiz</h3><p>इस Lesson को पूरा करने के लिए सबसे अच्छा तरीका कौन-सा है?</p><button class="quizopt" onclick="quizAnswer(false)">A. बिना पढ़े आगे बढ़ना</button><button class="quizopt" onclick="quizAnswer(true)">B. ध्यान से सीखना और अभ्यास करना</button><button class="quizopt" onclick="quizAnswer(false)">C. अभ्यास छोड़ देना</button>`;}
+function quizAnswer(ok){$("message").textContent=ok?"शाबाश! सही जवाब 🎉 अब Lesson पूरा कर सकती हो।":"फिर से कोशिश करो। Lesson को ध्यान से पढ़ो।";}
+function finishLesson(key){if(!completed.includes(key)){completed.push(key);localStorage.setItem("januvaCompleted",JSON.stringify(completed));}updateProgress();if(currentSubject)openSubject(currentSubject);$("progressText").textContent=`तुमने ${completed.length} Lessons पूरे किए हैं। ⭐`;}
+function updateProgress(){$("progressText").textContent=`तुमने ${completed.length} Lessons पूरे किए हैं। ⭐`;}
+function resetProgress(){if(confirm("क्या Progress रीसेट करना है?")){completed=[];localStorage.removeItem("januvaCompleted");updateProgress();if(currentSubject)openSubject(currentSubject);}}
+renderClasses();renderSubjects();updateProgress();
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+</script>
+</body></html>
